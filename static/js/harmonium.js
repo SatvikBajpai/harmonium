@@ -51,8 +51,15 @@
     function connectSensor() {
         const statusDot = document.getElementById('sensor-status');
 
+        // On GitHub Pages (or non-localhost), skip WebSocket — use mouse/spacebar
+        const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+        if (!isLocal) {
+            statusDot.className = 'status-dot fallback';
+            return;
+        }
+
         try {
-            ws = new WebSocket(`ws://${location.host}/ws`);
+            ws = new WebSocket(`ws://${location.hostname}:${parseInt(location.port) + 1}`);
 
             ws.onopen = () => {
                 sensorConnected = true;
@@ -71,7 +78,6 @@
             ws.onclose = () => {
                 sensorConnected = false;
                 statusDot.className = 'status-dot fallback';
-                // Reconnect after delay
                 setTimeout(connectSensor, 3000);
             };
 
