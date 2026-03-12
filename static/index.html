@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonium - Tilt to Play</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <div id="app">
+        <header>
+            <h1>Harmonium</h1>
+            <p class="subtitle">Tilt your MacBook to pump the bellows. Press keys to play.</p>
+        </header>
+
+        <div id="status-bar">
+            <div class="status-item">
+                <span class="status-label">Sensor</span>
+                <span id="sensor-status" class="status-dot disconnected"></span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Bellows</span>
+                <div id="bellows-meter">
+                    <div id="bellows-fill"></div>
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Tilt</span>
+                <span id="tilt-display">0.0&deg;</span>
+            </div>
+        </div>
+
+        <div id="harmonium-body">
+            <div id="bellows-left" class="bellows">
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+            </div>
+
+            <div id="keyboard-container">
+                <div id="stops-panel">
+                    <button class="stop-btn active" data-stop="principal">Principal</button>
+                    <button class="stop-btn" data-stop="octave">Octave</button>
+                    <button class="stop-btn" data-stop="tremolo">Tremolo</button>
+                    <button class="stop-btn" data-stop="drone">Drone</button>
+                </div>
+
+                <div id="octave-selector">
+                    <button class="octave-btn" data-octave="-1">&laquo;</button>
+                    <span id="octave-display">Octave 4</span>
+                    <button class="octave-btn" data-octave="1">&raquo;</button>
+                </div>
+
+                <div id="keyboard">
+                    <!-- Black keys -->
+                    <div id="black-keys">
+                        <div class="key black" data-note="C#" data-key="w"><span>W</span></div>
+                        <div class="key black" data-note="D#" data-key="e"><span>E</span></div>
+                        <div class="key-spacer"></div>
+                        <div class="key black" data-note="F#" data-key="t"><span>T</span></div>
+                        <div class="key black" data-note="G#" data-key="y"><span>Y</span></div>
+                        <div class="key black" data-note="A#" data-key="u"><span>U</span></div>
+                        <div class="key-spacer"></div>
+                        <div class="key black" data-note="C#5" data-key="o"><span>O</span></div>
+                        <div class="key black" data-note="D#5" data-key="p"><span>P</span></div>
+                    </div>
+                    <!-- White keys -->
+                    <div id="white-keys">
+                        <div class="key white" data-note="C" data-key="a"><span>A</span></div>
+                        <div class="key white" data-note="D" data-key="s"><span>S</span></div>
+                        <div class="key white" data-note="E" data-key="d"><span>D</span></div>
+                        <div class="key white" data-note="F" data-key="f"><span>F</span></div>
+                        <div class="key white" data-note="G" data-key="g"><span>G</span></div>
+                        <div class="key white" data-note="A" data-key="h"><span>H</span></div>
+                        <div class="key white" data-note="B" data-key="j"><span>J</span></div>
+                        <div class="key white" data-note="C5" data-key="k"><span>K</span></div>
+                        <div class="key white" data-note="D5" data-key="l"><span>L</span></div>
+                        <div class="key white" data-note="E5" data-key=";"><span>;</span></div>
+                    </div>
+                </div>
+
+                <div id="drone-panel" class="hidden">
+                    <h3>Drone Notes</h3>
+                    <div id="drone-keys">
+                        <button class="drone-btn" data-drone="Sa">Sa</button>
+                        <button class="drone-btn" data-drone="Pa">Pa</button>
+                        <button class="drone-btn" data-drone="Ma">Ma</button>
+                        <button class="drone-btn" data-drone="SaLow">Sa (Low)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bellows-right" class="bellows">
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+            </div>
+        </div>
+
+        <div id="instructions">
+            <div class="instruction-group">
+                <h3>Playing</h3>
+                <p><kbd>A</kbd>-<kbd>;</kbd> White keys &bull; <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>O</kbd><kbd>P</kbd> Black keys</p>
+            </div>
+            <div class="instruction-group">
+                <h3>Bellows</h3>
+                <p>Tilt your MacBook forward/back or use <kbd>Space</kbd> to hold bellows pressure. Mouse Y position also controls pressure.</p>
+            </div>
+            <div class="instruction-group">
+                <h3>Controls</h3>
+                <p><kbd>&larr;</kbd><kbd>&rarr;</kbd> Change octave &bull; <kbd>1</kbd>-<kbd>4</kbd> Toggle stops</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with Web Audio API &bull; <a href="https://github.com/SatvikBajpai/harmonium" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="/js/audio-engine.js"></script>
+    <script src="/js/harmonium.js"></script>
+</body>
+</html>

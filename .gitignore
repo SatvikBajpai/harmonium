@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+sensor/accelerometer
+*.o
+.env
+venv/
+node_modules/
